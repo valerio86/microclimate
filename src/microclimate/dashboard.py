@@ -12,11 +12,15 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
 
 TEMPLATE = Path(__file__).parent / "templates" / "dashboard.html"
+# Inlined as a data URI so the page stays one file and shows its icon from disk.
+# The apple-touch-icon PNG (assets/) is a separate file, published beside it.
+ICON = Path(__file__).parent / "templates" / "icon.svg"
 
 # WMO weather code -> a small icon vocabulary the page knows how to draw.
 # This is the raw model's own classification, not a locally-corrected one —
@@ -299,6 +303,11 @@ def render(payload: dict, destination: Path) -> Path:
         payload, separators=(",", ":"), allow_nan=False, ensure_ascii=False
     )
 
+    # The icon goes in before the data, so text in the payload can never be
+    # mistaken for the icon placeholder.
+    icon = "data:image/svg+xml," + quote(ICON.read_text().strip(), safe="")
+    page = template.replace("__ICON__", icon).replace("__DATA__", encoded)
+
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(template.replace("__DATA__", encoded), encoding="utf-8")
+    destination.write_text(page, encoding="utf-8")
     return destination

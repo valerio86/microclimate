@@ -1,5 +1,7 @@
+import re
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
 import numpy as np
 import pandas as pd
@@ -126,3 +128,11 @@ def test_empty_station_does_not_break_the_page():
     out = payload(station=pd.DataFrame(columns=["ts", "temp_f", "rain_daily_in"]))
     assert out["current"] == {}
     assert out["rain_today_in"] is None
+
+
+def test_render_inlines_the_icon(tmp_path):
+    text = dashboard.render(payload(), tmp_path / "out.html").read_text()
+    href = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]*)">', text)
+    assert href, "favicon link missing or its href broke out of the attribute"
+    assert unquote(href.group(1)).startswith("data:image/svg+xml,<svg")
+    assert "__ICON__" not in text

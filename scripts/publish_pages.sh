@@ -18,6 +18,8 @@ if [ ! -f data/dashboard.html ]; then
 fi
 
 cp data/dashboard.html .gh-pages-worktree/index.html
+# The page inlines its SVG favicon; the iOS home-screen icon has to be a file.
+cp assets/apple-touch-icon.png .gh-pages-worktree/apple-touch-icon.png
 cd .gh-pages-worktree
 
 if git diff --quiet -- index.html && [ -z "$(git status --porcelain)" ]; then
@@ -25,7 +27,7 @@ if git diff --quiet -- index.html && [ -z "$(git status --porcelain)" ]; then
     exit 0
 fi
 
-git add index.html
+git add index.html apple-touch-icon.png
 git commit -q -m "Publish dashboard $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 git push -q origin gh-pages
 echo "publish_pages: pushed at $(date -u +%Y-%m-%dT%H:%M:%SZ)"

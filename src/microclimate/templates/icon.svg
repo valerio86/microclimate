@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Microclimate: cold air pooled in the hollow between two hills, with the
+       station (the dot) sitting in it. Dawn sky, warm hills, cool pool. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5b874"/>
+      <stop offset="1" stop-color="#fbe9d2"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <rect y="35" width="64" height="29" fill="#4a97e2"/>
+    <rect y="35" width="64" height="2.4" fill="#d4e9fc"/>
+    <path fill="#6b4f36" d="M0 64V30C4 26 8 25 12 27C20 31 23 52 32 52C41 52 44 30 52 25C56 23 60 23 64 25V64Z"/>
+    <circle cx="32" cy="44" r="4" fill="#fff"/>
+  </g>
+</svg>
