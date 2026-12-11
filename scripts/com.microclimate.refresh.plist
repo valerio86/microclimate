@@ -17,7 +17,12 @@
     rm ~/Library/LaunchAgents/com.microclimate.refresh.plist
 
   WorkingDirectory matters: .env and data/ are both resolved relative to it.
-  If the Mac is asleep at the scheduled time, launchd runs the job on wake.
+  If the Mac is asleep at the scheduled time, launchd runs the job on wake —
+  but that wake is often a brief "maintenance dark wake" that macOS ends
+  before Wi-Fi/DNS actually comes up, killing every network call with
+  connection/DNS errors (seen 2026-09-18 and 2026-09-19). caffeinate -i holds
+  an idle-sleep assertion for the script's duration so it gets a real wake
+  instead of getting cut off mid-run.
 
   After refreshing, this also publishes data/dashboard.html to the gh-pages
   branch (https://valerio86.github.io/microclimate/) via
@@ -33,6 +38,8 @@
 
     <key>ProgramArguments</key>
     <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
         <string>/Users/valerio/Development/microclimate/scripts/refresh_and_publish.sh</string>
     </array>
 
